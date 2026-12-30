@@ -1,0 +1,417 @@
+/* White ink and dots on black, black ink on paper, and nothing else. */
+
+@font-face { font-family: Gothic; src: url(/fonts/gothic.woff2) format('woff2'); font-weight: 400 700; font-display: swap }
+@font-face { font-family: 'Gothic Condensed'; src: url(/fonts/gothic-condensed.woff2) format('woff2'); font-weight: 400; font-display: swap }
+@font-face { font-family: Roman; src: url(/fonts/roman.woff2) format('woff2'); font-weight: 400; font-display: swap }
+/* stands in for the condensed one while it loads: a common font, made small enough to fit the same lines */
+@font-face { font-family: 'Condensed for now'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Neue Bold'), local('HelveticaNeue-Bold'), local('Roboto Bold'), local('Roboto-Bold'), local('Liberation Sans Bold'), local('LiberationSans-Bold'); size-adjust: 69% }
+
+:root {
+  --edge: clamp(16px, 2.1vw, 36px);
+  --gap: clamp(84px, 14vh, 172px);
+  --big: 'Gothic Condensed', 'Condensed for now', 'Arial Narrow', Impact, sans-serif;
+  --sans: Gothic, 'Franklin Gothic Medium', 'Helvetica Neue', Arial, sans-serif;
+  --roman: Roman, 'Latin Modern Roman', 'Times New Roman', serif;
+  --h2: clamp(46px, 7.4vw, 168px);
+  --soft: #b0b0b0; --rule: #3d3d3d; --ink: #fff; --ground: #000; --dash: rgb(255 255 255 / .55); --grid: #dcdcdc;
+  color-scheme: only light;
+}
+*, *::before, *::after { box-sizing: border-box }
+html { background: var(--ground); font-size: clamp(1.0625rem, .66rem + .46vw, 1.44rem); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 72px }
+html.locked { overflow: hidden }
+body { margin: 0; font: 400 1rem/1.5 var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: hidden }
+@supports (overflow: clip) { body { overflow-x: clip } }
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; padding: 0; font-weight: 400 }
+ol, ul { list-style: none }
+canvas, img, svg { display: block }
+img { max-width: 100% }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px }
+a:hover { text-decoration-thickness: 2px }
+button { font: inherit; color: inherit; letter-spacing: inherit; background: none; border: 0; padding: 0; cursor: pointer }
+b, strong { font-weight: 600 }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px }
+::selection { background: var(--ink); color: var(--ground) }
+[hidden] { display: none !important }
+h2 { font: 400 var(--h2) / .88 var(--big); letter-spacing: -.012em; text-wrap: balance }
+.lead { font-size: clamp(25px, 2.7vw, 60px); line-height: 1.2; letter-spacing: -.018em; text-wrap: pretty }
+p { text-wrap: pretty }
+.soft { color: var(--soft) }
+.small { font-size: .88rem }
+.noun { font-family: var(--roman); letter-spacing: -.02em }
+.go { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 26px }
+.go a, .text { padding: 4px 0 }
+.text { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px }
+.text:hover { text-decoration-thickness: 2px }
+.fade { transition: opacity .9s }
+.fade.waiting { opacity: 0; transition: none }
+.paper { --soft: #555; --rule: #c6c6c6; --ink: #000; --ground: #f2f2f2; position: relative; background: var(--ground); color: var(--ink) }
+.paper > section { padding: var(--gap) var(--edge); scroll-margin-top: -52px }
+
+/* ---------- top bar ---------- */
+.top { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: baseline; gap: 24px; padding: 18px var(--edge) 15px; background: var(--ground) }
+.top .name { margin-right: auto; text-decoration: none; font-weight: 500; letter-spacing: -.012em; position: relative; display: grid; padding: 4px 0; margin: -4px auto -4px 0 }
+.top .name span { grid-area: 1 / 1; transition: opacity .25s; white-space: nowrap }
+.top .own, .top.named .trade { opacity: 0 }
+.top.named .own { opacity: 1 }
+.top nav { display: flex; gap: clamp(18px, 2.2vw, 36px) }
+.top nav a, .invert { text-decoration: none; padding: 4px 0; margin: -4px 0 }
+.top nav a:hover, .top nav a[aria-current], .invert:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em }
+.invert { display: inline-flex; align-items: center; gap: .45em }
+.invert::before { content: ''; width: .7em; height: .7em; border: 1.5px solid; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%) }
+.invert[aria-pressed=true]::before { transform: scaleX(-1) }
+/* black and white trade places. The drawings are ink on nothing, so they can be turned over as well; photographs stay as they are */
+.inverted { --soft: #565656; --rule: #c4c4c4; --ink: #000; --ground: #fff; --dash: rgb(0 0 0 / .55) }
+.inverted .paper { --soft: #aaa; --rule: #3a3a3a; --ink: #fff; --ground: #0d0d0d; --grid: #242424 }
+.inverted .brain img, .inverted .brain canvas, .inverted .cell img, .inverted .cell canvas, .inverted .plate img, .inverted .views img, .inverted .sky img, .inverted .sky canvas, .inverted .spec img, .inverted .paper::before, .inverted .paper::after { filter: invert(1) }
+.top .menu { display: none }
+.skip { position: absolute; left: var(--edge); top: 10px; z-index: 2; background: var(--ink); color: var(--ground); padding: 10px 16px; clip-path: inset(50%) }
+.skip:focus { clip-path: none }
+
+/* ---------- the brain: a still picture, and the canvas that takes its place ---------- */
+.brain { position: relative }
+.brain img, .cell img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain }
+.brain canvas, .cell canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0 }
+.live > canvas { opacity: 1 }
+.live > img { opacity: 0 }
+
+/* ---------- opening: the name on one line, as wide as the page ---------- */
+.cover { container-type: inline-size; height: 100vh; height: 100svh; min-height: 560px; padding: 62px var(--edge) clamp(16px, 3vh, 40px); display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 40fr) minmax(0, 60fr); column-gap: clamp(24px, 4vw, 80px) }
+.cover h1 { grid-column: 1 / -1; font: 400 calc((100vw - 2 * var(--edge) - 17px) / 8.4) / .95 var(--big); letter-spacing: -.012em; white-space: nowrap; margin-left: -.01em }
+@supports (font-size: 1cqw) { .cover h1 { font-size: calc(100cqw / 8.4) } }
+.say { align-self: center; display: grid; gap: .8em; max-width: 27rem; padding-bottom: 2vh }
+.say .lead { font-size: clamp(22px, 2.05vw, 46px); line-height: 1.2 }
+.cover .brain { margin-top: 2.6vh; cursor: ns-resize }
+.cover .brain img, .cover .brain canvas { left: 47%; width: min(100%, 38vw); transform: translateX(-50%) }
+.plane { position: absolute; top: 0; left: 0; right: 0; border-top: 1px dashed var(--dash); pointer-events: none }
+.plane span { position: absolute; right: 0; bottom: 5px; font-size: .88rem; font-variant-numeric: tabular-nums }
+
+/* below it, the slice through both hippocampi */
+.inside { padding: calc(var(--gap) * .8) var(--edge) calc(var(--gap) + 130px); display: grid; grid-template-columns: minmax(0, 56fr) minmax(0, 44fr); column-gap: clamp(32px, 5vw, 96px); align-items: center }
+.inside > div:last-child { display: grid; gap: 1em }
+.inside h2 { font-size: clamp(42px, 5.6vw, 124px) }
+.inside .brain { --tall: min(72vh, 48vw); justify-self: center; height: var(--tall); width: calc(var(--tall) * .787); margin-bottom: 2.4em }
+.inside .brain svg { position: absolute; inset: 0; width: 100%; height: 100% }
+.inside .brain path { fill: none; stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2.6 1.9; transition: opacity .6s }
+.inside .live:not(.there) path { opacity: 0 }
+.inside .brain p { position: absolute; top: 100%; left: 0; right: 0; margin-top: .9em; text-align: center; font-variant-numeric: tabular-nums }
+
+/* ---------- parts that several sections use ---------- */
+.choice { display: flex; flex-wrap: wrap; gap: 2px 24px }
+.choice button { display: inline-flex; align-items: center; gap: .5em; min-height: 40px }
+.choice button::before { content: ''; flex: none; width: .68em; height: .68em; border: 1.5px solid; border-radius: 50% }
+.choice button[aria-pressed=true]::before { background: currentColor }
+.choice button:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em }
+.choice small { font-size: .82em; color: var(--soft) }
+.status { display: inline-flex; align-items: center; gap: .5em }
+.status svg { fill: none; stroke: currentColor; stroke-width: 1.5 }
+.status path { fill: currentColor; stroke: none }
+
+/* ---------- six papers in detail ---------- */
+.details { padding: calc(var(--gap) + 110px) var(--edge) calc(var(--gap) + 60px); scroll-margin-top: -150px }
+.detail { --pad: clamp(56px, 9vh, 120px); display: grid; grid-template-columns: minmax(0, 56fr) minmax(0, 44fr); column-gap: clamp(32px, 5vw, 96px); align-items: center; padding: var(--pad) 0; scroll-margin-top: calc(8px - var(--pad)); outline: none }
+.detail + .detail { border-top: 1px solid var(--rule) }
+.detail .noun { font-size: clamp(56px, 6.4vw, 164px); line-height: .95; margin: 0 0 .04em -.04em }
+.detail .words { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8em }
+.detail h3 { font: 500 clamp(19px, 1.62vw, 38px) / 1.24 var(--sans); letter-spacing: -.014em; text-wrap: balance }
+.meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 22px; font-size: .94rem }
+/* the drawing keeps its shape in the middle, the names stand at both edges, and a line runs from each to its part */
+.plate { --room: 8.4rem; --w: min(100% - 2 * var(--room), 78vh * var(--shape)); position: relative }
+.plate.wide { --room: 0px }
+.plate img { width: var(--w); height: auto; margin-inline: auto }
+.tag { position: absolute; top: calc(var(--y) * 100%); display: flex; align-items: center; gap: 9px; height: 0; font-size: .88rem; line-height: 1.2; color: var(--soft); --at: calc((100% - var(--w)) / 2 + var(--x) * var(--w)) }
+.tag.left { left: 0; width: var(--at) }
+.tag.right { right: 0; width: calc(100% - var(--at)); flex-direction: row-reverse; text-align: right }
+.tag.key { color: var(--ink) }
+.tag > span { max-width: 7.4rem }
+.tag i { flex: 1; position: relative; height: 1px; background: var(--ink); box-shadow: 0 0 0 1.5px var(--ground) }
+.tag i::after { content: ''; position: absolute; top: -4px; right: -4px; width: 9px; height: 9px; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--ground); box-shadow: 0 0 0 1.5px var(--ground) }
+.tag.right i::after { right: auto; left: -4px }
+.tag.above { left: var(--at); top: 0; width: 0; height: calc(var(--y) * 100%); flex-direction: column; gap: 6px }
+.tag.above > span { white-space: nowrap; max-width: none }
+.tag.above i { width: 1px }
+.tag.above i::after { top: auto; bottom: -4px; right: -4px }
+/* tables as a paper sets them: a line above, one below the heads, one at the end */
+.table { font-size: .94rem; line-height: 1.38; margin-top: .3em }
+table { width: 100%; border-collapse: collapse; border-block: 1.5px solid; font-variant-numeric: tabular-nums }
+th, td { padding: .36em 1.4em .36em 0; text-align: left; vertical-align: top; font-weight: 400 }
+th:last-child, td:last-child { padding-right: 0 }
+thead th { color: var(--soft); border-bottom: 1px solid var(--rule) }
+.table p { margin-top: .7em }
+.table svg { fill: none; stroke: var(--ink) }
+.chdnet tbody th { width: 34% }
+.split { width: 100%; max-width: 15rem; height: auto; stroke-width: 1.2 }
+.split circle { fill: var(--ground) }
+.split .on { fill: var(--ink) }
+.cma tbody > tr > * { vertical-align: middle }
+.kind { display: flex; align-items: center; gap: .8em }
+.boxes { flex: none; width: 3.2em; height: auto; margin: -.3em 0 -.3em -.5em; stroke-width: 1 }
+.boxes .guess { stroke-width: 2 }
+.mosaic tbody > tr > * { vertical-align: middle }
+.pancaudit tbody th { white-space: nowrap; width: 24% }
+.scale { display: grid; grid-template-columns: minmax(0, 1fr) 8em; gap: 1.2em; align-items: center }
+.range { position: relative; height: 1px; background: var(--rule) }
+.range i { position: absolute; top: -4px; height: 9px; background: var(--ink) }
+.views { margin-top: .4em }
+.views img { width: 100%; height: auto }
+.views ol { display: grid; grid-template-columns: repeat(3, 330fr); column-gap: 2.86%; margin-top: .5em; font-size: .88rem; line-height: 1.3 }
+.views .soft { margin-top: .7em }
+.cell { position: relative; height: min(66vh, 44vw); touch-action: pan-y }
+.live figcaption, .detail figure figcaption .choice { margin-top: .6em }
+
+/* ---------- paper: the strip where it meets black ---------- */
+.paper::before, .paper::after { content: ''; position: absolute; left: 0; right: 0; height: 181px; background: url(/img/edge.webp) 50% 100% / 1001px 181px repeat-x; pointer-events: none }
+.paper::before { bottom: calc(100% - 1px) }
+.paper::after { top: calc(100% - 1px); transform: scaleY(-1) }
+
+/* ---------- about: one axis for everything, labels to the left of it and facts to the right ---------- */
+.about { --label: calc((100vw - 2 * var(--edge)) * .17) }
+.about header { display: grid; grid-template-columns: minmax(0, 1fr) min(27vw, 62vh, 22rem); gap: clamp(32px, 6vw, 112px); border-bottom: 1px solid var(--rule) }
+.about header > div { padding-bottom: clamp(28px, 4.4vh, 56px) }
+.about .lead { margin-top: .8em; max-width: 24em }
+.about dl { margin-top: clamp(24px, 4.4vh, 52px); display: grid; gap: .45em }
+.about dl > div, .record > div { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); gap: 0 24px; align-items: baseline }
+dt { color: var(--soft) }
+.about dd { overflow-wrap: anywhere }
+.about dl .links { gap: 0 1.2em }
+.about dl .links a { padding: 0 }
+/* the photo stands on the line below it. Its background has the grey of the paper */
+.portrait { align-self: end; width: 100%; height: auto }
+.record > div { padding: 22px 0 28px; border-bottom: 1px solid var(--rule) }
+.record h3 { font-weight: 500; font-size: clamp(20px, 1.6vw, 36px); line-height: 1.25; letter-spacing: -.012em; text-wrap: balance }
+.record h4 { margin: 0; font-weight: 600 }
+.record .noun { font-size: clamp(30px, 3.5vw, 80px); line-height: 1.08; margin: 0 0 .5em -.02em; text-wrap: balance }
+.halves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1em clamp(28px, 4vw, 80px) }
+.halves p { max-width: 62ch }
+.thirds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45em clamp(24px, 3vw, 60px) }
+.thirds li { text-wrap: balance }
+.thirds h4 + ul { margin-top: .45em; display: grid; gap: .25em }
+
+/* ---------- ten papers ---------- */
+.list header, .details header { display: grid; grid-template-columns: minmax(0, 56fr) minmax(0, 44fr); align-items: end; gap: 24px clamp(32px, 5vw, 96px) }
+.list header .choice { margin-top: 1em }
+.list ol { margin: clamp(40px, 7vh, 88px) 0 clamp(28px, 4vh, 48px); border-bottom: 1px solid var(--rule) }
+.list li { border-top: 1px solid var(--rule) }
+summary { list-style: none; cursor: pointer }
+summary::-webkit-details-marker { display: none }
+.list summary { display: grid; grid-template-columns: 26vw minmax(0, 1fr) 15rem; align-items: center; gap: clamp(20px, 3.4vw, 60px); padding: 14px 0 }
+.list summary > span { display: grid; gap: .55em }
+.list summary strong { font-weight: 500; font-size: clamp(18px, 1.5vw, 34px); line-height: 1.25; letter-spacing: -.012em; text-wrap: pretty }
+.list summary:hover strong, .list summary:hover .text { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em }
+.list .noun { font-size: clamp(42px, 4.6vw, 104px); line-height: 1; margin-left: -.03em }
+.list .who { color: var(--soft) }
+.list .who b { color: var(--ink); font-weight: 500 }
+.list .where { justify-items: start; gap: .3em }
+.list details[open] .where .text { visibility: hidden }
+.list .more { margin-left: calc(26vw + clamp(20px, 3.4vw, 60px)); max-width: 46rem; padding: 2px 0 36px; display: grid; gap: .8em }
+.list .spec { position: relative; display: block; overflow: hidden }
+.list .spec::before { content: ''; display: block; padding-top: 72.19% }
+.list .spec > span { position: absolute; inset: 0; transform: translate(calc(var(--x) * 1%), calc(var(--y) * 1%)) scale(var(--s)); transition: transform 1.4s cubic-bezier(.6, 0, .3, 1) }
+.list .spec img { position: absolute; left: 0; top: 0; width: 100%; height: 200%; max-width: none; user-select: none }
+.list .spec .rest { clip-path: inset(0 0 50% 0) }
+.list .spec .piece { top: -100%; clip-path: inset(50% 0 0 0); transform: translate(calc(var(--dx) * 1%), calc(var(--dy) * .5%)); opacity: 0; transition: transform 1.4s cubic-bezier(.6, 0, .3, 1), opacity .5s linear .55s }
+.list .spec.waiting > span, .list .spec.waiting .piece { transform: none; transition: none }
+.list .spec.waiting .piece { opacity: 1 }
+
+/* ---------- path: chart paper with a heartbeat for every step ---------- */
+.path { background: linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 24px 24px }
+.path ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: clamp(20px, 4vh, 48px); margin-top: clamp(8px, 2vh, 28px) }
+.path li { position: relative; padding: calc(var(--beat) + 8px) 1.5rem 0 0 }
+.path li h3 { font-weight: 500; font-size: clamp(20px, 1.5vw, 34px); line-height: 1.2; letter-spacing: -.014em; margin: .1em 0 .4em; text-wrap: balance }
+.path svg { position: absolute; overflow: visible }
+.path svg path { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round }
+.path { --beat: clamp(104px, 16vh, 180px); --pace: .4s; --out: calc(-1 * var(--edge)) }
+.path .across { left: 0; top: 0; width: 100%; height: var(--beat); clip-path: inset(-20px 0 -20px var(--out)); transition: clip-path var(--pace) linear calc(var(--i) * var(--pace)) }
+.path .down { display: none }
+/* the line runs on to both edges of the page, and ends in a dot: that is now */
+.path li:nth-child(5n):not(:last-child) .across { clip-path: inset(-20px var(--out) -20px var(--out)) }
+.path li:last-child::after { content: ''; position: absolute; right: 0; top: calc(var(--beat) * .78 - 6px); width: 12px; height: 12px; border-radius: 50%; background: var(--ink); transition: opacity .2s linear calc((var(--i) + 1) * var(--pace)) }
+.path .waiting li:nth-child(n) .across { clip-path: inset(-20px calc(100% + var(--edge)) -20px var(--out)); transition: none }
+.path .waiting li:last-child::after { opacity: 0; transition: none }
+
+/* ---------- projects ---------- */
+.projects { --pad: calc(var(--gap) + 120px); --gutter: clamp(24px, 5vw, 96px); scroll-margin-top: -130px; padding: var(--pad) var(--edge); display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); gap: var(--gutter) }
+/* the box of the drone reaches to the borders of the section. Its still picture goes along with the list */
+.sky { margin: calc(-1 * var(--pad)) calc(-1 * var(--edge)) calc(-1 * var(--pad)) calc(-1 * var(--gutter)); position: relative; pointer-events: none }
+.sky img { position: sticky; top: max(10vh, 50vh - 22vw); width: calc(100% - 28px); height: min(80vh, 44vw); max-width: none; margin: calc(var(--pad) - 96px) 14px 0; object-fit: contain }
+.sky canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100% }
+.sky:not(.live) canvas { opacity: 0 }
+/* while you are here it hovers in the middle of the window, and the borders of the section cut it off */
+.sky.hovers { position: static; clip-path: inset(0); --wide: calc((100% - 2 * var(--edge) - var(--gutter)) * .54 + var(--edge) + var(--gutter)) }
+.sky.hovers img, .sky.hovers canvas { position: fixed; left: auto; right: 0; width: var(--wide) }
+.sky.hovers img { top: 10%; right: 14px; width: calc(var(--wide) - 28px); height: 80%; margin: 0 }
+.projects ul { margin-top: clamp(32px, 6vh, 72px); border-bottom: 1px solid var(--rule) }
+.projects li { border-top: 1px solid var(--rule); padding: 26px 0 30px; display: grid; gap: .5em; justify-items: start }
+.projects h3 { font-weight: 500; font-size: clamp(24px, 2.2vw, 48px); line-height: 1.1; letter-spacing: -.02em }
+.projects .bench { width: min(100%, 24rem); height: auto; filter: grayscale(1); margin-top: 12px }
+
+/* ---------- awards and certificates ---------- */
+.awards { margin-top: clamp(36px, 6vh, 76px); border-bottom: 1px solid var(--rule) }
+.awards li { display: grid; grid-template-columns: minmax(0, 17%) minmax(0, 1fr); gap: 24px; padding: 18px 0 20px; border-top: 1px solid var(--rule) }
+.awards h3, .year { font-size: clamp(22px, 2vw, 44px); line-height: 1.2; letter-spacing: -.016em }
+.awards h3 { font-weight: 500 }
+.year { color: var(--soft) }
+.rack { --card: min(76vw, 31rem, 58vh); display: flex; gap: clamp(14px, 2vw, 36px); margin: clamp(28px, 6vh, 72px) calc(-1 * var(--edge)) 0; padding: 34px calc(50vw - var(--card) / 2) 10px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x proximity }
+.rack::-webkit-scrollbar { display: none }
+.rack li { flex: 0 0 var(--card); scroll-snap-align: center; position: relative }
+.rack button { display: grid; place-items: end center; width: 100%; height: calc(var(--card) * .75) }
+.rack img { max-width: 100%; max-height: calc(var(--card) * .75); width: auto; height: auto; box-shadow: 0 0 0 1px rgb(0 0 0 / .35); filter: grayscale(1); background: #fff; opacity: .55; transition: opacity .3s }
+.rack .front img { filter: none; opacity: 1 }
+.rack p { text-align: center; margin-top: 18px; font-size: .94rem; line-height: 1.4; opacity: 0; transition: opacity .25s }
+.rack .front p { opacity: 1 }
+.proof > .go { justify-content: center; margin-top: 14px }
+.viewer:not([open]) { display: none }
+.viewer { position: fixed; inset: 0; z-index: 30; border: 0; padding: 0; max-width: none; max-height: none; width: 100%; height: 100%; overflow: auto; background: #000; color: #fff; --ink: #fff; --ground: #000 }
+.viewer::backdrop { background: #000 }
+.viewer > div { min-height: 100%; padding: 24px var(--edge); display: grid; justify-items: center; align-content: center; gap: 14px; text-align: center }
+.viewer img { max-width: 100%; max-height: calc(100vh - 170px); width: auto; height: auto }
+@supports (height: 1svh) { .viewer img { max-height: calc(100svh - 170px) } }
+
+/* ---------- contact ---------- */
+.contact { scroll-margin-top: -72px; min-height: 100vh; min-height: 100svh; padding: calc(var(--gap) + 110px) var(--edge) 26px; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 50fr) minmax(0, 50fr); gap: clamp(32px, 6vh, 80px) clamp(24px, 4vw, 80px); align-items: center }
+.contact > div:first-child { display: grid; gap: 1em }
+.contact h2 { font-size: clamp(72px, 11.2vw, 300px); white-space: nowrap; margin-left: -.02em }
+.contact .lead { font-size: clamp(20px, 1.75vw, 38px); line-height: 1.26; letter-spacing: -.012em; max-width: 30em }
+.contact .mail { font-size: clamp(22px, 2.35vw, 54px); line-height: 1.15; letter-spacing: -.02em; overflow-wrap: anywhere; margin-top: .4em }
+.contact .brain { justify-self: center; width: min(100%, 40vw, 68vh) }
+.contact .brain::before { content: ''; display: block; padding-top: 93.1% }
+.contact > .soft { grid-column: 1 / -1; max-width: 76rem }
+.links { display: flex; flex-wrap: wrap; gap: 6px 26px }
+.links a { padding: 4px 0 }
+
+/* ---------- without the script ---------- */
+.no-js .plane, .no-js .cell + figcaption, .no-js .invert, .no-js .menu, .no-js .list .choice, .no-js .go > button, .no-js .proof .go { display: none }
+.no-js .top { position: absolute }
+.no-js .top nav { display: flex; flex-wrap: wrap }
+
+/* smaller windows: the names come closer to the drawing */
+@media (max-width: 1199px) {
+  .path ol { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+  .path li:nth-child(5n):not(:last-child) .across { clip-path: inset(-20px 0 -20px var(--out)) }
+  .path li:nth-child(4n):not(:last-child) .across { clip-path: inset(-20px var(--out) -20px var(--out)) }
+}
+@media (max-width: 1100px) {
+  .plate { --room: 6.8rem }
+  .tag { font-size: .82rem; gap: 7px }
+  .tag > span { max-width: 5.8rem }
+  #paper-chdnet .key > span { transform: translateY(-38%) }
+}
+@media (max-width: 899px) {
+  .js .top nav { display: none }
+  .top .menu { display: block; padding: 8px 0; margin: -8px 0 }
+  .js .top.open { bottom: 0; flex-wrap: wrap; align-content: flex-start; overflow-y: auto; pointer-events: auto }
+  .js .top.open nav { display: grid; width: 100%; gap: 0; justify-items: start; padding-top: 5vh }
+  .top.open nav a, .top.open .invert { font: 400 min(13.4vw, 9.4vh) / 1.12 var(--big); letter-spacing: -.012em; margin: 0; padding: 2px 0 }
+  .top.open .invert { font: inherit; padding: 14px 0 }
+  .no-js .top nav { width: 100% }
+  .cover { height: auto; min-height: 0; padding: 66px var(--edge) 24px; display: block }
+  .cover h1 { margin-bottom: .35em }
+  .cover .brain { height: min(92vw, 46vh); margin: 22px 0 18px }
+  .cover .brain img, .cover .brain canvas { left: 50%; width: 100% }
+  .say { max-width: 34rem; padding: 0 }
+  .say .lead { font-size: clamp(23px, 6.2vw, 40px) }
+  .inside { padding-block: 40px calc(var(--gap) + 130px); display: block }
+  .inside .brain { --tall: min(96vw, 30rem); margin: 0 auto 4.2em }
+  .details { padding-top: calc(var(--gap) + 70px) }
+  .detail { --pad: 52px; grid-template-columns: minmax(0, 1fr); row-gap: 30px }
+  .detail .noun { font-size: min(15.6vw, 110px) }
+  .plate { --room: 5.1rem; max-width: 34rem; margin-inline: auto; width: 100% }
+  .tag { font-size: .8rem; gap: 6px }
+  .tag > span { max-width: 4.7rem }
+}
+/* on a phone there is no room for every name */
+@media (max-width: 639px) {
+  #paper-cma .tag:nth-child(4), #paper-cma .tag:nth-child(5) { display: none }
+  #paper-freqvit .plate { --room: 2.7rem }
+  th, td { padding-right: 1em }
+}
+@media (max-width: 359px) {
+  .tag:not(.key) { display: none }
+}
+@media (max-width: 899px) {
+  .cell { height: min(78vw, 60vh) }
+
+  .list header, .details header { grid-template-columns: minmax(0, 1fr) }
+  .list summary { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 18px 0 22px }
+  .list .spec { width: min(100%, 27rem) }
+  .list .noun { font-size: clamp(40px, 14vw, 84px) }
+  .list .where { grid-auto-flow: row; margin-top: 8px }
+  .list .more { margin-left: 0 }
+  .path ol { display: block; margin-top: 10px }
+  .path li { padding: 20px 0 14px 48px }
+  .path .across { display: none }
+  .path .down { display: block; left: 0; top: 0; width: 36px; height: calc(100% + 1px); overflow: hidden }
+  .path li:last-child .down { height: calc(100% - 14px) }
+  .path li:last-child::after { left: 2px; right: auto; top: auto; bottom: 8px; opacity: 1 !important }
+  .projects { grid-template-columns: minmax(0, 1fr); padding-top: 140px; scroll-margin-top: -90px }
+  .sky, .sky.hovers { order: -1; position: relative; height: 74vw; max-height: 60vh; margin: 0 calc(-1 * var(--edge)); clip-path: none }
+  .sky img, .sky.hovers img { position: absolute; top: 0; left: 3px; right: auto; width: calc(100% - 6px); height: 100%; margin: 0 }
+  .sky canvas, .sky.hovers canvas { position: absolute; top: -60px; left: 0; right: auto; width: 100%; height: calc(100% + 120px) }
+  .awards li { grid-template-columns: minmax(0, 1fr); gap: 0 }
+  .plane span { display: none }
+  .contact { display: block }
+  .contact .brain { width: min(88vw, 28rem); margin: 44px auto 30px }
+}
+/* phones: the photo under the heading, and every label above its facts */
+@media (max-width: 639px) {
+  .about { --label: 5rem }
+  .about header { grid-template-columns: minmax(0, 1fr); gap: 0 }
+  .about header > div { display: contents }
+  .about h2, .portrait { order: -1 }
+  .portrait { width: min(74vw, 19rem); margin-top: 14px; border-bottom: 1px solid var(--rule) }
+  .about .lead { margin-top: 1em }
+  .about dl { padding-bottom: 30px }
+  .about dl > div { gap: 0 12px }
+  .record > div { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 18px 0 24px }
+  .halves, .thirds { grid-template-columns: minmax(0, 1fr) }
+  .record div.thirds { gap: 1.2em }
+}
+@media (max-width: 599px) {
+  .contact h2 { font-size: 24vw }
+  .cma .split { max-width: 11.5rem }
+}
+
+/* on paper: black ink on white */
+@media print {
+  :root, .paper, .inverted, .inverted .paper { --soft: #444; --rule: #bbb; --ink: #000; --ground: #fff }
+  .inverted .spec img { filter: none }
+  html, body, .paper { background: #fff !important; color: #000 !important }
+  .top, .plane, .where .text, .go > .text, .choice, .rack, .proof > .go, .paper::before, .paper::after, .viewer, .sky, .brain canvas, .cell canvas, .live figcaption { display: none !important }
+  .waiting { opacity: 1 !important }
+  .brain img, .cell img { opacity: 1 !important }
+  .brain img, .cell img, .plate img, .views img { filter: invert(1) }
+  .cover { height: auto !important; min-height: 0; padding: 0; grid-template: auto auto / minmax(0, 1fr) 62mm }
+  .cover h1 { font-size: 52pt !important }
+  .cover .brain { height: 57mm }
+  .cover .brain img { width: 100%; left: 0; transform: none }
+  .inside, .detail, .contact { padding: 14pt 0 !important; min-height: 0; break-inside: avoid }
+  .inside .brain { height: 78mm }
+  .details { padding: 14pt 0 }
+  .details h2, .inside h2, .contact h2 { font-size: 34pt }
+  .detail .noun { font-size: 30pt }
+  .plate { --room: 24mm; --w: min(100% - 2 * var(--room), 88mm * var(--shape)) }
+  .tag i, .tag i::after, .range, .range i { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+  .cell { height: 60mm }
+  .contact .brain { width: 60mm }
+  .about { --label: 30mm }
+  .about header { display: grid; grid-template-columns: minmax(0, 1fr) 40mm; gap: 8mm }
+  .about header > div { display: block }
+  .portrait { order: 0; width: 40mm; margin: 0 }
+  .about dl > div, .record > div { grid-template-columns: var(--label) minmax(0, 1fr); gap: 0 5mm; padding-block: 0 }
+  .record > div { padding-block: 6pt 8pt; break-inside: avoid }
+  .halves { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .thirds { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .list summary { grid-template-columns: 34mm minmax(0, 1fr) 44mm; gap: 6mm; padding: 6pt 0 }
+  .list .noun { font-size: 22pt }
+  .list .spec.waiting > span { transform: translate(calc(var(--x) * 1%), calc(var(--y) * 1%)) scale(var(--s)) }
+  .list .spec .piece { opacity: 0 !important }
+  .list li, .projects li, .path li { break-inside: avoid }
+  .path li { margin-bottom: 14pt !important }
+  .paper > section, .projects { padding: 18pt 0 !important }
+  .projects { display: block }
+  .path { background: none }
+  .path ol { display: block }
+  .path li { padding: 0 }
+  .path li:last-child::after, .path svg { display: none !important }
+  h2, h3, .noun, .details > header { break-after: avoid }
+  a { text-decoration: underline }
+}

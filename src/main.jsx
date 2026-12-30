@@ -1,10 +1,14 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { hydrateRoot, createRoot } from 'react-dom/client'
 import App from './App.jsx'
-import './index.css'
+import { fetchAhead, keepPlace } from './lib/page.js'
+import './styles.css'
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-    <React.StrictMode>
-        <App />
-    </React.StrictMode>,
-)
+// index.html switches to the plain version of the page if this file never arrives; being here, switch it back
+window.siteReady = true
+document.documentElement.className = 'js'
+
+const root = document.getElementById('root')
+if (root.firstElementChild) hydrateRoot(root, <App />)
+else createRoot(root).render(<App />)
+keepPlace()
+fetchAhead()
