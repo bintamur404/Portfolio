@@ -60,30 +60,6 @@ export const about = {
 // me: position of my name in the author list, counting from 0
 export const papers = [
   {
-    id: 'mosaic', noun: 'Enamel', short: 'MOSAIC-Caries',
-    title: 'MOSAIC-Caries: Cross-Fitted Multi-View Error-Phenotype Routing for Smartphone Caries-Bearing-Tooth Localization',
-    authors: ['Sharif, A. Z. M.', 'Hoque, M.', 'Tamur, A. I. T.', 'Chy, M. S. U.'], me: 2,
-    venue: 'IEEE ICCIT 2026', when: 'December 2026', status: 'accepted', stage: 'Accepted, proceedings pending', role: 'Third author',
-    text: 'Finds decayed teeth in smartphone photos. A detector proposes a box, then one of four specialists corrects it according to how the box is wrong. On held-out examinations, mAP50:95 rose from 72.70% for the detector to 84.20%.',
-    bib: { type: 'inproceedings', key: 'sharif2026mosaic', author: 'Sharif, Abu Zahed Mohammed and Hoque, Mizanul and Tamur, Abdullah Ibne Tayeb and Chy, Md. Shihab Uddin', booktitle: '2026 29th International Conference on Computer and Information Technology (ICCIT)', year: 2026, note: 'Accepted, proceedings pending' },
-  },
-  {
-    id: 'pancaudit', noun: 'Pancreas', short: 'PancAudit',
-    title: 'PancAudit: Validity-First Detection of Shortcut Learning in a Pancreatic Cancer Prediction Benchmark',
-    authors: ['Chy, M. S. U.', 'Tamur, A. I. T.', 'Sharif, A. Z. M.', 'Morol, M. K.', 'Nandi, D.'], me: 1,
-    venue: 'ICECE 2026', when: 'December 2026', status: 'accepted', stage: 'Presented, proceedings pending', role: 'Second author',
-    text: 'Audits a public pancreatic cancer benchmark of 60,000 generated records. The largest value in each record is enough to sort all 12,000 held-out records correctly, so a high score on it says nothing about patients.',
-    bib: { type: 'inproceedings', key: 'chy2026pancaudit', author: 'Chy, Md. Shihab Uddin and Tamur, Abdullah Ibne Tayeb and Sharif, Abu Zahed Mohammad and Morol, Md. Kishor and Nandi, Dip', booktitle: '14th International Conference on Electrical and Computer Engineering (ICECE)', year: 2026, note: 'Accepted, proceedings pending' },
-  },
-  {
-    id: 'neurostack', noun: 'Glioma', short: 'NeuroStack',
-    title: 'NeuroStack: A Hybrid Concept Bottleneck Stacking Ensemble for Interpretable Brain Tumor Triage on BraTS 2024',
-    authors: ['Islam, M.', 'Tamur, A. I. T.', 'Arman, E. H.', 'Rizbi, T. H.', 'Rahman, M. M.', 'Khan, M. M.', 'Pinso, M. A. H.'], me: 1,
-    venue: 'ICISET 2026', when: 'November 2026', status: 'accepted', stage: 'Presented, proceedings pending', role: 'Second author and research mentor',
-    text: 'Reads a brain tumor MRI through concepts a person can name, then stacks several models on top of them. SHAP and Grad-CAM show what each call rests on. I mentored the experimental design and the evaluation.',
-    bib: { type: 'inproceedings', key: 'islam2026neurostack', author: 'Islam, M. and Tamur, A. I. T. and Arman, E. H. and Rizbi, T. H. and Rahman, M. M. and Khan, M. M. and Pinso, M. A. H.', booktitle: 'International Conference on Innovations in Science, Engineering and Technology (ICISET)', year: 2026, note: 'Accepted, proceedings pending' },
-  },
-  {
     id: 'cma', noun: 'Hippocampus', short: 'CMA-Fusion',
     title: 'Cross-Modality Attention for Leakage-Free Alzheimer’s Disease Detection Using 3D MRI and Clinical Biomarkers',
     authors: ['Tamur, A. I. T.', 'et al.'], me: 0,
@@ -92,12 +68,12 @@ export const papers = [
     bib: { type: 'inproceedings', key: 'tamur2026cma', author: 'Tamur, Abdullah Ibne Tayeb and others', booktitle: '4th International Conference on Computing Advancements (ICCA)', year: 2026, note: 'Accepted, proceedings pending' },
   },
   {
-    id: 'diaxai', noun: 'Islet', short: 'DiaXAI-Stack',
-    title: 'DiaXAI-Stack: An Explainable AI Framework for Diabetes Prediction Using Leakage-Free Stacking Ensemble Learning with Dual Threshold Optimization',
-    authors: ['Pinso, M. A. H.', 'Khan, M. M.', 'Rahman, M. M.', 'Islam, M.', 'Tamur, A. I. T.'], me: 4,
-    venue: 'ICCA 2026', when: 'October 2026', status: 'accepted', stage: 'Presented, proceedings pending', role: 'Fifth author and research mentor',
-    text: 'Predicts diabetes with a stacked ensemble and two decision thresholds, explained with SHAP and LIME. I mentored the preprocessing, the experimental design and the interpretation.',
-    bib: { type: 'inproceedings', key: 'pinso2026diaxai', author: 'Pinso, M. A. H. and Khan, M. M. and Rahman, M. M. and Islam, M. and Tamur, A. I. T.', booktitle: '4th International Conference on Computing Advancements (ICCA)', year: 2026, note: 'Accepted, proceedings pending' },
+    id: 'neurostack', noun: 'Glioma', short: 'NeuroStack',
+    title: 'NeuroStack: A Hybrid Concept Bottleneck Stacking Ensemble for Interpretable Brain Tumor Triage on BraTS 2024',
+    authors: ['Islam, M.', 'Tamur, A. I. T.', 'Arman, E. H.', 'Rizbi, T. H.', 'Rahman, M. M.', 'Khan, M. M.', 'Pinso, M. A. H.'], me: 1,
+    venue: 'ICISET 2026', when: 'November 2026', status: 'accepted', stage: 'Presented, proceedings pending', role: 'Second author and research mentor',
+    text: 'Reads a brain tumor MRI through concepts a person can name, then stacks several models on top of them. SHAP and Grad-CAM show what each call rests on. I mentored the experimental design and the evaluation.',
+    bib: { type: 'inproceedings', key: 'islam2026neurostack', author: 'Islam, M. and Tamur, A. I. T. and Arman, E. H. and Rizbi, T. H. and Rahman, M. M. and Khan, M. M. and Pinso, M. A. H.', booktitle: 'International Conference on Innovations in Science, Engineering and Technology (ICISET)', year: 2026, note: 'Accepted, proceedings pending' },
   },
   {
     id: 'chdnet', noun: 'Septum', short: 'CHD-Net',
@@ -118,15 +94,6 @@ export const papers = [
     bib: { type: 'inproceedings', key: 'tamur2026freqvit', author: 'Tamur, Abdullah Ibne Tayeb and Sharif, Abu Zahed Mohammed and Rahman, Muhammad Mubinur and Irfan, Afif Hossain', booktitle: '2026 IEEE 2nd International Conference on Quantum Photonics, Artificial Intelligence \\& Networking (QPAIN)', year: 2026 },
   },
   {
-    id: 'fusesenet', noun: 'Naevus', short: 'FUSE SENet',
-    title: 'FUSE SENet: A Fusion with SE Attention Network for Robust Skin Lesion Classification',
-    authors: ['Irfan, A. H.', 'Chy, M. S. U.', 'Tamur, A. I. T.', 'Sharif, A. Z. M.', 'Khaliluzzaman, M.'], me: 2,
-    venue: 'IEEE ICCIT 2025', when: 'December 2025', status: 'published', stage: 'Published', role: 'Third author',
-    doi: '10.1109/ICCIT68739.2025.11491158',
-    text: 'Tests what squeeze-and-excitation attention adds to transfer learning on the ISIC 2019 skin images. A light MobileNetV2 version reaches 97.72% accuracy at 5.5 ms per image. Fusing it with EfficientNet-B0 reaches 98.89% at 13 ms.',
-    bib: { type: 'inproceedings', key: 'irfan2025fusesenet', author: 'Irfan, Afif Hossain and Chy, Md. Shihab Uddin and Tamur, Abdullah Ibne Tayeb and Sharif, Abu Zahed Mohammed and Khaliluzzaman, Md.', booktitle: '2025 28th International Conference on Computer and Information Technology (ICCIT)', year: 2025 },
-  },
-  {
     id: 'hemx', noun: 'Red cell', short: 'HemX',
     title: 'HemX: An Explainable Hierarchical Machine-Learning Framework for CBC-Based Hematological Triage',
     authors: ['Tamur, A. I. T.', 'et al.'], me: 0,
@@ -140,11 +107,57 @@ export const papers = [
     venue: 'JSCDM', when: '2026', status: 'review', stage: 'Under review', role: 'Second author',
     text: 'Learns from psychiatric discharge summaries in MIMIC-IV without pooling them. Federated learning keeps the notes where they are, and knowledge distillation passes on what the models learned.',
   },
+  {
+    id: 'pancaudit', noun: 'Pancreas', short: 'PancAudit',
+    title: 'PancAudit: Validity-First Detection of Shortcut Learning in a Pancreatic Cancer Prediction Benchmark',
+    authors: ['Chy, M. S. U.', 'Tamur, A. I. T.', 'Sharif, A. Z. M.', 'Morol, M. K.', 'Nandi, D.'], me: 1,
+    venue: 'ICECE 2026', when: 'December 2026', status: 'accepted', stage: 'Presented, proceedings pending', role: 'Second author',
+    text: 'Audits a public pancreatic cancer benchmark of 60,000 generated records. The largest value in each record is enough to sort all 12,000 held-out records correctly, so a high score on it says nothing about patients.',
+    bib: { type: 'inproceedings', key: 'chy2026pancaudit', author: 'Chy, Md. Shihab Uddin and Tamur, Abdullah Ibne Tayeb and Sharif, Abu Zahed Mohammad and Morol, Md. Kishor and Nandi, Dip', booktitle: '14th International Conference on Electrical and Computer Engineering (ICECE)', year: 2026, note: 'Accepted, proceedings pending' },
+  },
+  {
+    id: 'mosaic', noun: 'Enamel', short: 'MOSAIC-Caries',
+    title: 'MOSAIC-Caries: Cross-Fitted Multi-View Error-Phenotype Routing for Smartphone Caries-Bearing-Tooth Localization',
+    authors: ['Sharif, A. Z. M.', 'Hoque, M.', 'Tamur, A. I. T.', 'Chy, M. S. U.'], me: 2,
+    venue: 'IEEE ICCIT 2026', when: 'December 2026', status: 'accepted', stage: 'Accepted, proceedings pending', role: 'Third author',
+    text: 'Finds decayed teeth in smartphone photos. A detector proposes a box, then one of four specialists corrects it according to how the box is wrong. On held-out examinations, mAP50:95 rose from 72.70% for the detector to 84.20%.',
+    bib: { type: 'inproceedings', key: 'sharif2026mosaic', author: 'Sharif, Abu Zahed Mohammed and Hoque, Mizanul and Tamur, Abdullah Ibne Tayeb and Chy, Md. Shihab Uddin', booktitle: '2026 29th International Conference on Computer and Information Technology (ICCIT)', year: 2026, note: 'Accepted, proceedings pending' },
+  },
+  {
+    id: 'fusesenet', noun: 'Naevus', short: 'FUSE SENet',
+    title: 'FUSE SENet: A Fusion with SE Attention Network for Robust Skin Lesion Classification',
+    authors: ['Irfan, A. H.', 'Chy, M. S. U.', 'Tamur, A. I. T.', 'Sharif, A. Z. M.', 'Khaliluzzaman, M.'], me: 2,
+    venue: 'IEEE ICCIT 2025', when: 'December 2025', status: 'published', stage: 'Published', role: 'Third author',
+    doi: '10.1109/ICCIT68739.2025.11491158',
+    text: 'Tests what squeeze-and-excitation attention adds to transfer learning on the ISIC 2019 skin images. A light MobileNetV2 version reaches 97.72% accuracy at 5.5 ms per image. Fusing it with EfficientNet-B0 reaches 98.89% at 13 ms.',
+    bib: { type: 'inproceedings', key: 'irfan2025fusesenet', author: 'Irfan, Afif Hossain and Chy, Md. Shihab Uddin and Tamur, Abdullah Ibne Tayeb and Sharif, Abu Zahed Mohammed and Khaliluzzaman, Md.', booktitle: '2025 28th International Conference on Computer and Information Technology (ICCIT)', year: 2025 },
+  },
+  {
+    id: 'diaxai', noun: 'Islet', short: 'DiaXAI-Stack',
+    title: 'DiaXAI-Stack: An Explainable AI Framework for Diabetes Prediction Using Leakage-Free Stacking Ensemble Learning with Dual Threshold Optimization',
+    authors: ['Pinso, M. A. H.', 'Khan, M. M.', 'Rahman, M. M.', 'Islam, M.', 'Tamur, A. I. T.'], me: 4,
+    venue: 'ICCA 2026', when: 'October 2026', status: 'accepted', stage: 'Presented, proceedings pending', role: 'Fifth author and research mentor',
+    text: 'Predicts diabetes with a stacked ensemble and two decision thresholds, explained with SHAP and LIME. I mentored the preprocessing, the experimental design and the interpretation.',
+    bib: { type: 'inproceedings', key: 'pinso2026diaxai', author: 'Pinso, M. A. H. and Khan, M. M. and Rahman, M. M. and Islam, M. and Tamur, A. I. T.', booktitle: '4th International Conference on Computing Advancements (ICCA)', year: 2026, note: 'Accepted, proceedings pending' },
+  },
 ]
 
 // Six of the papers in detail, in this order. tags: what stands beside the big drawing (public/img/detail/<paper>.webp): the words,
 // where they stand (left, right or above), and the place they point at in % of the drawing. A `true` at the end marks the solid white part.
 export const details = [
+  {
+    paper: 'cma', size: [810, 919], alt: 'Drawing of a brain with its front half taken off, so that the hippocampus shows on both sides',
+    tags: [
+      ['Cortex', 'left', 23.2, 35.9], ['Right hippocampus', 'left', 37, 66.3, true], ['Cerebellum', 'left', 28, 82.6],
+      ['Lateral ventricle', 'right', 61.5, 41.3], ['Thalamus', 'right', 63.5, 51.5], ['Left hippocampus', 'right', 74.7, 61.4, true], ['Brain stem', 'right', 55.9, 78],
+    ],
+    text: 'Three scans of the same person look alike. If some of them land in the training set and one in the test set, a model can pass by recognizing the person. CMA-Fusion keeps every subject on one side, then joins 3D MRI and clinical biomarkers through cross-modality attention.',
+    table: {
+      head: ['Split', 'Ten people, three scans each', 'In both sets'],
+      rows: [['By scan', [[0, 1], [2, 0], [4, 1], [4, 2], [7, 2], [8, 0]], '5 people'], ['By person', [[3, 0], [3, 1], [3, 2], [8, 0], [8, 1], [8, 2]], 'Nobody']],
+      note: 'An example. The filled dots are the test set.',
+    },
+  },
   {
     paper: 'chdnet', size: [710, 991], alt: 'Drawing of a heart cut open from the front, with a hole in the wall between its two ventricles',
     tags: [
@@ -163,16 +176,19 @@ export const details = [
     },
   },
   {
-    paper: 'cma', size: [810, 919], alt: 'Drawing of a brain with its front half taken off, so that the hippocampus shows on both sides',
-    tags: [
-      ['Cortex', 'left', 23.2, 35.9], ['Right hippocampus', 'left', 37, 66.3, true], ['Cerebellum', 'left', 28, 82.6],
-      ['Lateral ventricle', 'right', 61.5, 41.3], ['Thalamus', 'right', 63.5, 51.5], ['Left hippocampus', 'right', 74.7, 61.4, true], ['Brain stem', 'right', 55.9, 78],
-    ],
-    text: 'Three scans of the same person look alike. If some of them land in the training set and one in the test set, a model can pass by recognizing the person. CMA-Fusion keeps every subject on one side, then joins 3D MRI and clinical biomarkers through cross-modality attention.',
+    paper: 'freqvit', size: [1392, 954], alt: 'Drawing of a leaf cut across, with spots of disease on it and rows of cells in the cut',
+    tags: [['Disease spot', 'right', 68, 30.5, true], ['Palisade cells', 'right', 73.2, 77.2], ['Vascular bundle', 'right', 65.5, 93]],
+    text: 'Shine on a leaf can pass for disease. In the leaf’s Fourier transform the two come apart, because glare is broad and soft and a spot is small and sharp. FreqViT looks at both views and reached 97.75% accuracy on 1,500 leaves with 12.8 million parameters.',
+    views: { names: ['The leaf', 'Low frequencies: the glare', 'High frequencies: the spots'], note: 'A drawn leaf, taken apart with a real Fourier transform.' },
+  },
+  {
+    paper: 'pancaudit', size: [1369, 903], alt: 'Drawing of a pancreas cut open in the curve of the duodenum, with a tumour that blocks its duct',
+    tags: [['Pancreatic duct', 'above', 55.4, 38.2], ['Tumour', 'right', 31.5, 56.3, true], ['Duodenum', 'right', 57.5, 77]],
+    text: 'On this public benchmark a random forest scored 94.91%. Then every record was divided by its own largest value, and the score fell to 40.00%, which is what you get by answering “healthy” every time. The model had been reading the size of the numbers.',
     table: {
-      head: ['Split', 'Ten people, three scans each', 'In both sets'],
-      rows: [['By scan', [[0, 1], [2, 0], [4, 1], [4, 2], [7, 2], [8, 0]], '5 people'], ['By person', [[3, 0], [3, 1], [3, 2], [8, 0], [8, 1], [8, 2]], 'Nobody']],
-      note: 'An example. The filled dots are the test set.',
+      head: ['Class', 'Largest value in a record'],
+      rows: [['Healthy', 36.9, 40], ['High risk', 55.21, 60], ['Stage I', 74.47, 80], ['Stage II', 92.21, 100], ['Stage III', 108.56, 115], ['Stage IV', 120.14, 127]],
+      note: 'The ranges never overlap, so the largest value alone gives the class away.',
     },
   },
   {
@@ -187,22 +203,6 @@ export const details = [
       rows: [['Shifted', 'Translation', '30.1%', [0.24, -0.11, 1, 1]], ['The wrong size', 'Scale', '24.3%', [0, 0.02, 1.3, 0.76]], ['Both', 'Mixed', '28.0%', [-0.2, 0.13, 0.76, 1.12]], ['Nearly right', 'General', '17.6%', [0.05, 0.03, 1.05, 0.95]]],
       note: 'Dashed: the tooth. Solid: the detector’s box.',
     },
-  },
-  {
-    paper: 'pancaudit', size: [1369, 903], alt: 'Drawing of a pancreas cut open in the curve of the duodenum, with a tumour that blocks its duct',
-    tags: [['Pancreatic duct', 'above', 55.4, 38.2], ['Tumour', 'right', 31.5, 56.3, true], ['Duodenum', 'right', 57.5, 77]],
-    text: 'On this public benchmark a random forest scored 94.91%. Then every record was divided by its own largest value, and the score fell to 40.00%, which is what you get by answering “healthy” every time. The model had been reading the size of the numbers.',
-    table: {
-      head: ['Class', 'Largest value in a record'],
-      rows: [['Healthy', 36.9, 40], ['High risk', 55.21, 60], ['Stage I', 74.47, 80], ['Stage II', 92.21, 100], ['Stage III', 108.56, 115], ['Stage IV', 120.14, 127]],
-      note: 'The ranges never overlap, so the largest value alone gives the class away.',
-    },
-  },
-  {
-    paper: 'freqvit', size: [1392, 954], alt: 'Drawing of a leaf cut across, with spots of disease on it and rows of cells in the cut',
-    tags: [['Disease spot', 'right', 68, 30.5, true], ['Palisade cells', 'right', 73.2, 77.2], ['Vascular bundle', 'right', 65.5, 93]],
-    text: 'Shine on a leaf can pass for disease. In the leaf’s Fourier transform the two come apart, because glare is broad and soft and a spot is small and sharp. FreqViT looks at both views and reached 97.75% accuracy on 1,500 leaves with 12.8 million parameters.',
-    views: { names: ['The leaf', 'Low frequencies: the glare', 'High frequencies: the spots'], note: 'A drawn leaf, taken apart with a real Fourier transform.' },
   },
   {
     paper: 'hemx', live: true, alt: '13,823 dots that gather into a red blood cell, the same cell cut in half, or the number 13,823',
